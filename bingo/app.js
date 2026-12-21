@@ -117,13 +117,6 @@
       .then(function () { busy = false; });
   }
 
-  function ago(t) {
-    var s = Math.max(0, Math.round((Date.now() - t) / 1000));
-    if (s < 60) return "now";
-    if (s < 3600) return Math.floor(s / 60) + "m";
-    return Math.floor(s / 3600) + "h";
-  }
-
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -145,15 +138,6 @@
       board.appendChild(li);
     });
 
-    var feed = $("feed");
-    feed.innerHTML = "";
-    g.feed.forEach(function (f) {
-      var li = el("li", f.bingo ? "bingo" : "");
-      li.appendChild(el("b", "", f.name));
-      li.appendChild(document.createTextNode(f.bingo ? " got BINGO" : f.text === "joined" ? " joined" : ": " + f.text));
-      li.appendChild(el("time", "", ago(f.t)));
-      feed.appendChild(li);
-    });
   }
 
   function refresh() {
