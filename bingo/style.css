@@ -17,8 +17,8 @@ h3 { font-family: var(--display); font-weight: 900; font-size: 1.2rem; margin: 1
 button, input { font: inherit; border-radius: 0; }
 button { background: var(--ink); color: var(--gray); border: 0; padding: 12px 16px; cursor: pointer; font-weight: 700; }
 button:disabled { opacity: .5; }
-.big { font-family: var(--display); font-weight: 900; font-size: 1.3rem; width: 100%; padding: 14px; }
-.small { display: block; margin: 24px auto 0; background: transparent; color: var(--ink); text-decoration: underline; padding: 8px 0; }
+.big { font-family: var(--display); font-weight: 900; font-size: 1.4rem; width: 100%; padding: 18px 14px; }
+.small { display: block; margin: 24px auto 0; background: transparent; color: var(--ink); text-decoration: underline; padding: 12px 16px; min-height: 44px; }
 label { display: block; font-weight: 700; margin-bottom: 12px; }
 input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 1.2rem; border: 3px solid var(--ink); background: #a6a6a6; color: var(--ink); }
 .invited { font-family: var(--display); font-weight: 900; font-size: 1.4rem; text-align: center; margin: 0 0 12px; }
@@ -33,11 +33,13 @@ input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 
 #winner { font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.2rem); text-align: center; margin: 4px 0 10px; min-height: 0; }
 #winner:empty { display: none; }
 
-.card { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: var(--ink); border: 4px solid var(--ink); }
+/* Card runs edge to edge on phones: biggest possible squares. */
+.card { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; background: var(--ink); border: 3px solid var(--ink); margin: 0 -9px; touch-action: manipulation; }
+@media (min-width: 600px) { .card { margin: 0; } }
 .sq {
-  aspect-ratio: 1; padding: 3px; margin: 0;
+  position: relative; aspect-ratio: 5 / 6; min-height: 64px; padding: 3px; margin: 0;
   background: var(--gray); color: var(--ink);
-  font-family: var(--sans); font-weight: 700; font-size: clamp(.56rem, 2.5vw, .9rem); line-height: 1.1;
+  font-family: var(--sans); font-weight: 700; font-size: clamp(.68rem, 3.1vw, 1rem); line-height: 1.1;
   display: flex; align-items: center; justify-content: center; text-align: center;
   overflow: hidden; word-break: break-word; hyphens: auto; user-select: none;
 }
@@ -46,11 +48,23 @@ input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 
 .sq.free { font-family: var(--display); font-weight: 900; font-size: clamp(1rem, 5vw, 1.6rem); }
 .sq.busy { opacity: .6; }
 
-#board, #feed { margin: 0; padding: 0; list-style: none; }
+#board { margin: 0; padding: 0; list-style: none; }
 #board li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 2px solid var(--ink); font-weight: 700; }
 #board li.me { text-decoration: underline; }
 #board .bingo { font-family: var(--display); }
-#feed li { padding: 4px 0; line-height: 1.3; }
-#feed li b { font-weight: 800; }
-#feed li.bingo { font-family: var(--display); font-size: 1.2rem; }
-#feed time { opacity: .7; font-size: .85em; margin-left: 4px; }
+
+/* Hidden iOS haptic switch, laid over each square. */
+.hap { position: absolute; inset: 0; opacity: 0; }
+.hap input { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }
+
+/* Win alert */
+.alert { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: var(--ink); color: var(--mark); animation: flash .25s steps(1) 8; }
+.alert[hidden] { display: none; }
+.alert-title { font-family: var(--display); font-weight: 900; font-size: clamp(4rem, 26vw, 9rem); line-height: .9; margin: 0 0 16px; }
+.alert-who { font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.4rem); margin: 0 0 32px; }
+.alert-tap { font-weight: 700; opacity: .7; margin: 0; }
+.alert.mine { animation: flash .2s steps(1) 14; }
+.alert.mine .alert-title { animation: pump .5s ease-in-out infinite alternate; }
+@keyframes flash { 50% { background: var(--mark); color: var(--ink); } }
+@keyframes pump { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .alert, .alert.mine, .alert.mine .alert-title { animation: none; } }
