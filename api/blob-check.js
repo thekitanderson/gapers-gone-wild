@@ -1,20 +1,25 @@
 // TEMPORARY diagnostic for Gaper Bingo storage. Remove before merge.
-import { get, put, del, head } from "@vercel/blob";
+import game from "./game.js";
+function call(body) {
+  return new Promise((resolve) => {
+    const req = { method: "POST", url: "/api/game", body };
+    const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(t) { resolve({ status: this.statusCode, body: JSON.parse(t) }); } };
+    game(req, res);
+  });
+}
 export default async function handler(req, res) {
   const q = new URL(req.url, "http://x").searchParams;
-  const code = q.get("code") || "ZZZZ";
-  const path = `bingo/games/${code}.json`;
-  const out = { code };
-  const step = async (name, fn) => { try { out[name] = await fn(); } catch (e) { out[name] = { error: e.constructor.name + ": " + e.message }; } };
+  const out = {};
   if (q.get("step") === "create") {
-    await step("create", async () => (await put(path, JSON.stringify({ n: 1, t: Date.now() }), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: false, cacheControlMaxAge: 60 })).etag);
-  } else if (q.get("step") === "update") {
-    await step("get", async () => { const r = await get(path, { access: "private", useCache: false }); return { etag: r.blob.etag, body: await new Response(r.stream).text(), hdr: Object.fromEntries(r.headers) }; });
-    await step("head", async () => (await head(path)).etag);
-    await step("put", async () => (await put(path, JSON.stringify({ n: 2, t: Date.now() }), { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true, ifMatch: out.get.etag, cacheControlMaxAge: 60 })).etag);
-    await step("get_after", async () => { const r = await get(path, { access: "private", useCache: false }); return { etag: r.blob.etag, body: await new Response(r.stream).text() }; });
-  } else if (q.get("step") === "del") {
-    await step("del", async () => { await del([path]); return "ok"; });
+    const r = await call({ action: "create", name: "Test" });
+    out.create = { status: r.status, code: r.body.code, id: r.body.player && r.body.player.id, token: r.body.player && r.body.player.token, err: r.body.error };
+  } else {
+    const base = { code: q.get("code"), id: q.get("id"), token: q.get("token") };
+    out.join = (await call({ action: "join", name: "Test2", code: base.code })).status;
+    for (const i of [0, 1, 2]) {
+      const r = await call({ action: "mark", ...base, index: i, on: true });
+      out["mark" + i] = { status: r.status, err: r.body.error, marked: r.body.marked && r.body.marked.filter(Boolean).length };
+    }
   }
   res.setHeader("Content-Type", "application/json");
   res.setHeader("Cache-Control", "no-store");
