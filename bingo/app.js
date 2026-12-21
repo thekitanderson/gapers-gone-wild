@@ -53,7 +53,7 @@
     return /^[A-Z]{4}$/.test(c) ? c : "";
   }
 
-  function inviteUrl() { return location.origin + "/bingo/?g=" + session.code; }
+  function inviteUrl() { return location.origin + "/?g=" + session.code; }
 
   function drawQr() {
     var qr = qrcode(0, "M");
@@ -68,7 +68,7 @@
       cells: data.player.cells, marked: data.player.marked,
     };
     saveSession();
-    history.replaceState(null, "", "/bingo/?g=" + session.code);
+    history.replaceState(null, "", "/?g=" + session.code);
     $("lobby").hidden = true;
     $("game").hidden = false;
     $("qr").hidden = true;
@@ -173,7 +173,7 @@
   function leave() {
     session = null;
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-    history.replaceState(null, "", "/bingo/");
+    history.replaceState(null, "", "/");
   }
 
   function nameOrError() {
@@ -201,7 +201,7 @@
     lobbyAction($("join"), { action: "join", name: n, code: inviteCode() });
   });
   $("own").addEventListener("click", function () {
-    history.replaceState(null, "", "/bingo/");
+    history.replaceState(null, "", "/");
     showLobby();
   });
   $("name").addEventListener("keydown", function (e) {
