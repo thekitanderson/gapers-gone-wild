@@ -13,6 +13,17 @@ export default async function handler(req, res) {
   if (q.get("step") === "create") {
     const r = await call({ action: "create", name: "Test" });
     out.create = { status: r.status, code: r.body.code, id: r.body.player && r.body.player.id, token: r.body.player && r.body.player.token, err: r.body.error };
+  } else if (q.get("step") === "race") {
+    const a = (await call({ action: "create", name: "A" })).body;
+    const b = (await call({ action: "join", name: "B", code: a.code })).body;
+    const ps = [];
+    for (const i of [0, 1, 2, 3, 5, 6]) {
+      ps.push(call({ action: "mark", code: a.code, id: a.player.id, token: a.player.token, index: i, on: true }));
+      ps.push(call({ action: "mark", code: a.code, id: b.player.id, token: b.player.token, index: i + 13, on: true }));
+    }
+    const rs = await Promise.all(ps);
+    out.statuses = rs.map((r) => r.status);
+    out.code = a.code;
   } else {
     const base = { code: q.get("code"), id: q.get("id"), token: q.get("token") };
     out.join = (await call({ action: "join", name: "Test2", code: base.code })).status;
