@@ -87,7 +87,7 @@ export default async function handler(req, res) {
     if (req.method === "GET") {
       const code = cleanCode(new URL(req.url, "http://x").searchParams.get("code"));
       const cur = validCode(code) ? await loadGame(code) : null;
-      return cur ? send(res, 200, publicView(code, cur.game)) : send(res, 404, { error: "No game with that code." });
+      return cur ? send(res, 200, publicView(code, cur.game)) : send(res, 404, { error: "No game found. Ask for a new invite link." });
     }
     if (req.method !== "POST") return send(res, 405, { error: "Method not allowed" });
 
@@ -115,11 +115,11 @@ export default async function handler(req, res) {
       case "join": {
         const name = cleanName(body.name);
         if (!name) return send(res, 400, { error: "Enter a name." });
-        if (!validCode(code)) return send(res, 400, { error: "Game codes are 4 letters." });
+        if (!validCode(code)) return send(res, 400, { error: "That invite link is broken. Ask for a new one." });
         const out = await updateGame(code, (game) =>
           Object.keys(game.players).length >= MAX_PLAYERS ? { full: true } : { p: newPlayer(game, name) }
         );
-        if (!out) return send(res, 404, { error: "No game with that code." });
+        if (!out) return send(res, 404, { error: "No game found. Ask for a new invite link." });
         if (out.result.full) return send(res, 409, { error: "That game is full." });
         return send(res, 200, { code, player: mine(out.result.p) });
       }
@@ -135,7 +135,7 @@ export default async function handler(req, res) {
         // `on` is the state the player wants, so a retried request can't flip it back.
         const on = body.on !== false;
         if (!Number.isInteger(i) || i < 0 || i > 24 || i === 12) return send(res, 400, { error: "Bad square." });
-        if (!validCode(code)) return send(res, 404, { error: "No game with that code." });
+        if (!validCode(code)) return send(res, 404, { error: "No game found. Ask for a new invite link." });
         let denied = false;
         const out = await updateGame(code, (game) => {
           const p = authed(game, body.id, body.token);
