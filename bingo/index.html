@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#808080">
+  <title>Gaper Bingo | Gapers Gone Wild</title>
+  <link rel="stylesheet" href="/bingo/style.css">
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/logo.png" alt="Gapers Gone Wild"></a>
+    <h1>Gaper Bingo</h1>
+  </header>
+
+  <!-- Lobby: make or join a game -->
+  <section id="lobby" hidden>
+    <label>Your name <input id="name" maxlength="20" autocomplete="nickname" placeholder="Name"></label>
+    <button id="create" class="big">Start a game</button>
+    <p class="or">or join one</p>
+    <div class="row">
+      <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <button id="join" class="big">Join</button>
+    </div>
+    <p id="lobby-err" class="err" role="alert"></p>
+    <p class="how">One person starts a game and shares the code. Everyone gets their own card. Mark a square when you see it on the hill. First to get five in a row wins.</p>
+  </section>
+
+  <!-- Game -->
+  <section id="game" hidden>
+    <div class="gamebar">
+      <span>Game <b id="g-code"></b></span>
+      <button id="share">Invite</button>
+    </div>
+    <p id="winner" aria-live="polite"></p>
+    <main class="card" id="card" aria-label="Your bingo card"></main>
+    <h2>Scoreboard</h2>
+    <ol id="board"></ol>
+    <h2>Sightings</h2>
+    <ul id="feed"></ul>
+    <button id="leave" class="small">Leave game</button>
+    <p id="game-err" class="err" role="alert"></p>
+  </section>
+
+  <script src="/bingo/app.js"></script>
+</body>
+</html>

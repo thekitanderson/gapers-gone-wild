@@ -1,0 +1,6 @@
+{
+  "name": "gapers-gone-wild",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
