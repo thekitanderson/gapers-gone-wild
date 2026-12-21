@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/bingo", "destination": "/", "permanent": true },
+    { "source": "/bingo/", "destination": "/", "permanent": true }
+  ]
+}
