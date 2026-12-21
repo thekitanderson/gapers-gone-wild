@@ -197,16 +197,6 @@
     var w = $("winner");
     if (g.winner) { w.textContent = (g.winner.id === session.id ? "You" : g.winner.name) + " got Gaper Bingo first!"; winAlert(g); }
     else w.textContent = "";
-
-    var board = $("board");
-    board.innerHTML = "";
-    g.players.forEach(function (p) {
-      var li = el("li", p.id === session.id ? "me" : "");
-      li.appendChild(el("span", "", p.name));
-      li.appendChild(el("span", p.lines ? "bingo" : "", p.lines ? "BINGO" + (p.lines > 1 ? " x" + p.lines : "") : p.marks + " / 24"));
-      board.appendChild(li);
-    });
-
   }
 
   function refresh() {
