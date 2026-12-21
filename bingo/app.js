@@ -79,6 +79,75 @@
     startPolling();
   }
 
+
+  // ---- Feedback: haptics, sound, win alert ----
+  // iPhone Safari has no navigator.vibrate. Since iOS 18 it gives a haptic tick
+  // when a real finger tap toggles an <input type=checkbox switch>, so each square
+  // carries a hidden switch under the finger. It only fires on taps, never from code.
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var SWITCH_OK = (function () { var i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); return IOS && i.switch === true; })();
+  function addHaptic(el) {
+    if (!SWITCH_OK) return;
+    var lab = document.createElement("label");
+    lab.className = "hap";
+    lab.setAttribute("aria-hidden", "true");
+    var inp = document.createElement("input");
+    inp.type = "checkbox"; inp.setAttribute("switch", ""); inp.tabIndex = -1;
+    inp.addEventListener("click", function (e) { e.stopPropagation(); });
+    lab.appendChild(inp);
+    el.appendChild(lab);
+  }
+  function buzz(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) {} } }
+
+  // Sound needs one tap on the page first (browser rule); any tap unlocks it.
+  var audio = null;
+  function unlockAudio() {
+    try {
+      // Play even when the iPhone ring switch is on silent (Safari 16.4+).
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+    } catch (e) {}
+  }
+  document.addEventListener("pointerdown", unlockAudio, { passive: true });
+  function horn(big) {
+    if (!audio || audio.state !== "running") return;
+    var t = audio.currentTime;
+    var blasts = big ? 4 : 3;
+    for (var b = 0; b < blasts; b++) {
+      var start = t + b * 0.45, len = b === blasts - 1 ? 0.9 : 0.32;
+      var g = audio.createGain();
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.5, start + 0.02);
+      g.gain.setValueAtTime(0.5, start + len - 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + len);
+      g.connect(audio.destination);
+      [233, 294, 349].forEach(function (f) {
+        var o = audio.createOscillator();
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(f, start);
+        o.connect(g); o.start(start); o.stop(start + len + 0.02);
+      });
+    }
+  }
+
+  var ALERT_KEY = "ggw-bingo-alerted";
+  function alerted(code) { try { return localStorage.getItem(ALERT_KEY) === code; } catch (e) { return false; } }
+  function setAlerted(code) { try { localStorage.setItem(ALERT_KEY, code); } catch (e) {} }
+
+  function winAlert(g) {
+    if (alerted(session.code)) return;
+    setAlerted(session.code);
+    var mine = g.winner.id === session.id;
+    $("alert-title").textContent = mine ? "YOU WIN" : "BINGO";
+    $("alert-who").textContent = mine ? "You got Gaper Bingo first!" : g.winner.name + " got Gaper Bingo first.";
+    $("alert").className = "alert" + (mine ? " mine" : "");
+    $("alert").hidden = false;
+    buzz(mine ? [500, 120, 500, 120, 500, 120, 1200] : [400, 120, 400, 120, 900]);
+    horn(mine);
+  }
+  $("alert").addEventListener("click", function () { $("alert").hidden = true; });
+
   function renderCard() {
     var marked = session.marked;
     var winCells = {};
@@ -93,7 +162,7 @@
       b.className = "sq" + (i === 12 ? " free" : "") + (marked[i] ? " on" : "") + (winCells[i] ? " win" : "");
       b.textContent = text;
       b.setAttribute("aria-pressed", marked[i] ? "true" : "false");
-      if (i !== 12) b.addEventListener("click", function () { mark(i, b); });
+      if (i !== 12) { b.addEventListener("click", function () { buzz(15); mark(i, b); }); addHaptic(b); }
       card.appendChild(b);
     });
   }
@@ -126,7 +195,7 @@
 
   function renderGame(g) {
     var w = $("winner");
-    if (g.winner) w.textContent = (g.winner.id === session.id ? "You" : g.winner.name) + " got Gaper Bingo first!";
+    if (g.winner) { w.textContent = (g.winner.id === session.id ? "You" : g.winner.name) + " got Gaper Bingo first!"; winAlert(g); }
     else w.textContent = "";
 
     var board = $("board");

@@ -40,6 +40,15 @@
     <p id="game-err" class="err" role="alert"></p>
   </section>
 
+  <!-- Full-screen alert when anyone gets bingo. Tap to close. -->
+  <div id="alert" class="alert" hidden role="alertdialog" aria-live="assertive">
+    <div class="alert-in">
+      <p id="alert-title" class="alert-title">BINGO</p>
+      <p id="alert-who" class="alert-who"></p>
+      <p class="alert-tap">Tap to close</p>
+    </div>
+  </div>
+
   <script src="/bingo/vendor/qrcode.js"></script>
   <script src="/bingo/app.js"></script>
 </body>
