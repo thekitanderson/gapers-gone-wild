@@ -48,10 +48,6 @@ input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-size: 
 .sq.free { font-family: var(--display); font-weight: 900; font-size: clamp(1rem, 5vw, 1.6rem); }
 .sq.busy { opacity: .6; }
 
-#board { margin: 0; padding: 0; list-style: none; }
-#board li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 2px solid var(--ink); font-weight: 700; }
-#board li.me { text-decoration: underline; }
-#board .bingo { font-family: var(--display); }
 
 /* Hidden iOS haptic switch, laid over each square. */
 .hap { position: absolute; inset: 0; opacity: 0; }
