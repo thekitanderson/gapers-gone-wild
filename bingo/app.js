@@ -40,8 +40,26 @@
     $("lobby").hidden = false;
     $("lobby-err").textContent = err || "";
     try { $("name").value = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
-    var q = new URLSearchParams(location.search).get("g");
-    if (q) $("code").value = q.toUpperCase();
+    var invited = Boolean(inviteCode());
+    $("invited").hidden = !invited;
+    $("join").hidden = !invited;
+    $("own").hidden = !invited;
+    $("create").hidden = invited;
+  }
+
+  // The game an invite link points to (?g=...), if any.
+  function inviteCode() {
+    var c = (new URLSearchParams(location.search).get("g") || "").toUpperCase();
+    return /^[A-Z]{4}$/.test(c) ? c : "";
+  }
+
+  function inviteUrl() { return location.origin + "/bingo/?g=" + session.code; }
+
+  function drawQr() {
+    var qr = qrcode(0, "M");
+    qr.addData(inviteUrl());
+    qr.make();
+    $("qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
   }
 
   function enterGame(data) {
@@ -53,7 +71,9 @@
     history.replaceState(null, "", "/bingo/?g=" + session.code);
     $("lobby").hidden = true;
     $("game").hidden = false;
-    $("g-code").textContent = session.code;
+    $("qr").hidden = true;
+    $("qr-toggle").textContent = "Show QR code";
+    drawQr();
     renderCard();
     refresh();
     startPolling();
@@ -178,28 +198,35 @@
   });
   $("join").addEventListener("click", function () {
     var n = nameOrError(); if (!n) return;
-    var c = $("code").value.trim().toUpperCase();
-    if (!/^[A-Z]{4}$/.test(c)) { $("lobby-err").textContent = "Game codes are 4 letters."; return; }
-    lobbyAction($("join"), { action: "join", name: n, code: c });
+    lobbyAction($("join"), { action: "join", name: n, code: inviteCode() });
   });
-  $("code").addEventListener("keydown", function (e) { if (e.key === "Enter") $("join").click(); });
+  $("own").addEventListener("click", function () {
+    history.replaceState(null, "", "/bingo/");
+    showLobby();
+  });
+  $("name").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") (inviteCode() ? $("join") : $("create")).click();
+  });
   $("leave").addEventListener("click", function () {
     if (!confirm("Leave this game? Your card is gone for good.")) return;
     leave(); showLobby();
   });
   $("share").addEventListener("click", function () {
-    var url = location.origin + "/bingo/?g=" + session.code;
-    var text = "Gaper Bingo. Game code " + session.code;
-    if (navigator.share) { navigator.share({ title: "Gaper Bingo", text: text, url: url }).catch(function () {}); return; }
+    var url = inviteUrl();
+    if (navigator.share) { navigator.share({ title: "Gaper Bingo", text: "Play Gaper Bingo with me.", url: url }).catch(function () {}); return; }
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
-      .then(function () { $("share").textContent = "Link copied"; setTimeout(function () { $("share").textContent = "Invite"; }, 2000); })
+      .then(function () { $("share").textContent = "Link copied"; setTimeout(function () { $("share").textContent = "Invite friends"; }, 2000); })
       .catch(function () { prompt("Send this link:", url); });
+  });
+  $("qr-toggle").addEventListener("click", function () {
+    $("qr").hidden = !$("qr").hidden;
+    $("qr-toggle").textContent = $("qr").hidden ? "Show QR code" : "Hide QR code";
   });
 
   // Resume a saved game, unless the link points at a different one.
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) {}
-  var linkCode = (new URLSearchParams(location.search).get("g") || "").toUpperCase();
+  var linkCode = inviteCode();
   if (saved && saved.code && (!linkCode || linkCode === saved.code)) {
     api("POST", { action: "me", code: saved.code, id: saved.id, token: saved.token })
       .then(enterGame)

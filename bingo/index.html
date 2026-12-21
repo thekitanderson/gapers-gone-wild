@@ -16,25 +16,22 @@
     <h1>Gaper Bingo</h1>
   </header>
 
-  <!-- Lobby: make or join a game -->
+  <!-- Lobby: start a game, or join the one your invite link points to -->
   <section id="lobby" hidden>
+    <p id="invited" class="invited" hidden>You're invited to a game.</p>
     <label>Your name <input id="name" maxlength="20" autocomplete="nickname" placeholder="Name"></label>
     <button id="create" class="big">Start a game</button>
-    <p class="or">or join one</p>
-    <div class="row">
-      <input id="code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
-      <button id="join" class="big">Join</button>
-    </div>
+    <button id="join" class="big" hidden>Join the game</button>
+    <button id="own" class="small" hidden>Start my own game instead</button>
     <p id="lobby-err" class="err" role="alert"></p>
-    <p class="how">One person starts a game and shares the code. Everyone gets their own card. Mark a square when you see it on the hill. First to get five in a row wins.</p>
+    <p class="how">Start a game and invite your friends. Everyone gets their own card. Mark a square when you see it on the hill. First to get five in a row wins.</p>
   </section>
 
   <!-- Game -->
   <section id="game" hidden>
-    <div class="gamebar">
-      <span>Game <b id="g-code"></b></span>
-      <button id="share">Invite</button>
-    </div>
+    <button id="share" class="big">Invite friends</button>
+    <button id="qr-toggle" class="small">Show QR code</button>
+    <div id="qr" class="qr" hidden aria-label="QR code of the invite link"></div>
     <p id="winner" aria-live="polite"></p>
     <main class="card" id="card" aria-label="Your bingo card"></main>
     <h2>Scoreboard</h2>
@@ -45,6 +42,7 @@
     <p id="game-err" class="err" role="alert"></p>
   </section>
 
+  <script src="/bingo/vendor/qrcode.js"></script>
   <script src="/bingo/app.js"></script>
 </body>
 </html>
