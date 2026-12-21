@@ -3,7 +3,7 @@
   var API = "/api/game";
   var SESSION_KEY = "ggw-bingo-session";
   var NAME_KEY = "ggw-bingo-name";
-  var POLL_MS = 4000;
+  var POLL_MS = 5000;
 
   var LINES = [];
   for (var i = 0; i < 5; i++) {
@@ -82,7 +82,7 @@
     if (busy) return;
     busy = true;
     el.classList.add("busy");
-    api("POST", { action: "mark", code: session.code, id: session.id, token: session.token, index: i })
+    api("POST", { action: "mark", code: session.code, id: session.id, token: session.token, index: i, on: !session.marked[i] })
       .then(function (data) {
         session.marked = data.marked;
         saveSession();
