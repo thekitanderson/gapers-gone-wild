@@ -82,7 +82,10 @@
     if (busy) return;
     busy = true;
     el.classList.add("busy");
-    api("POST", { action: "mark", code: session.code, id: session.id, token: session.token, index: i, on: !session.marked[i] })
+    var req = { action: "mark", code: session.code, id: session.id, token: session.token, index: i, on: !session.marked[i] };
+    // One automatic retry: `on` makes a repeated request safe.
+    api("POST", req)
+      .catch(function () { return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return api("POST", req); }); })
       .then(function (data) {
         session.marked = data.marked;
         saveSession();
