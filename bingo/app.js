@@ -153,10 +153,9 @@
     picking = on;
     document.body.classList.toggle("picking", on);
     $("pick").hidden = !on;
-    $("bad").textContent = on ? "Pick a square" : "Bad square";
+    $("bad").textContent = on ? "Cancel" : "Replace a bad square";
   }
   $("bad").addEventListener("click", function () { setPicking(!picking); });
-  $("cancel").addEventListener("click", function () { setPicking(false); });
 
   function replace(i) {
     var old = card.cells[i];
