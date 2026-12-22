@@ -1,7 +1,7 @@
 // Gaper Bingo squares. Edit this list: one square per line.
 // Each card draws 24 at random (the center is FREE), so keep at least 24.
-// Changes apply to cards dealt after the next deploy.
-export const SQUARES = [
+// Changes apply to new cards after the next deploy (tap "New card").
+window.SQUARES = [
   "Jeans on the hill",
   "One-piece ski suit",
   "Neon one-piece",
