@@ -151,7 +151,7 @@
   var picking = false;
   function setPicking(on) {
     picking = on;
-    $("bad").textContent = on ? "Cancel" : "Bad square";
+    $("bad").textContent = on ? "Cancel" : "Report stupid square";
   }
   $("bad").addEventListener("click", function () {
     if (picking) { setPicking(false); return; }
@@ -185,20 +185,20 @@
     clearTimeout(noteTimer);
     noteTimer = setTimeout(function () { $("note").textContent = ""; }, 2500);
   }
+  function closeSuggest() { $("idea").blur(); $("sugpop").hidden = true; }
   $("sug").addEventListener("click", function () {
-    var show = $("suggest").hidden;
-    $("suggest").hidden = !show;
-    if (show) $("idea").focus();
+    $("sugpop").hidden = false;
+    $("idea").focus();
   });
+  $("sug-cancel").addEventListener("click", function () { $("idea").value = ""; closeSuggest(); });
   $("suggest").addEventListener("submit", function (e) {
     e.preventDefault();
     var text = $("idea").value.replace(/\s+/g, " ").trim().slice(0, 80);
-    if (!text) { note("Type a square first."); return; }
-    if (Date.now() - lastSuggest < 10000) { note("Wait a few seconds."); return; }
+    if (!text) { $("idea").focus(); return; }
+    if (Date.now() - lastSuggest < 10000) { closeSuggest(); note("Wait a few seconds."); return; }
     lastSuggest = Date.now();
     $("idea").value = "";
-    $("idea").blur();
-    $("suggest").hidden = true;
+    closeSuggest();
     send({ type: "suggest", text: text }, function (sent) { note(sent ? "Sent" : "Saved. Sends when you have signal."); });
   });
 
