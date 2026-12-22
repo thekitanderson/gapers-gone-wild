@@ -20,8 +20,8 @@ window.SQUARES = [
   "Sits down in middle of run",
   "Group stopped below blind roll",
   "Pizza down black run",
-  "Snowboarder sliding on butt",
-  "Snowboarder with poles",
+  "Boarder sliding on butt",
+  "Boarder with poles",
   "Hot tub in parking lot",
   "Tailgate grill in parking lot",
   "Beer in jacket pocket",
@@ -50,5 +50,5 @@ window.SQUARES = [
   "Full scorpion",
   "Tomahawk/starfish crash out",
   "Ski patrol toboggan",
-  "Asks where's bunny hill"
+  "Asks for bunny hill or magic carpet"
 ];
