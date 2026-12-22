@@ -101,8 +101,22 @@
       if (i !== 12) { b.addEventListener("click", function () { toggle(i); }); addHaptic(b); }
       el.appendChild(b);
     });
+    fitText();
     $("winner").textContent = done.length ? "BINGO" + (done.length > 1 ? " x" + done.length : "") : "";
   }
+
+  // A word too long for its square (e.g. "Snowboarder") shrinks the text instead of breaking mid-word.
+  function fitText() {
+    Array.prototype.forEach.call($("card").children, function (b) {
+      b.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(b).fontSize);
+      while (size > 8 && (b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight)) {
+        size -= 0.5;
+        b.style.fontSize = size + "px";
+      }
+    });
+  }
+  window.addEventListener("resize", fitText);
 
   function toggle(i) {
     card.marked[i] = !card.marked[i];
