@@ -42,6 +42,7 @@ window.SQUARES = [
   "Lift line cutter",
   "Lost glove under chairlift",
   "Pole stuck in tree",
+  "Underwear in tree",
   "Runaway gear",
   "Dragging skis/board on pavement",
   "Full scorpion",
