@@ -11,7 +11,7 @@
     "Lift ticket on the jacket zipper": "Paper lift ticket hero wad",
     "Lift ticket on jacket zipper": "Paper lift ticket hero wad",
     "80s jacket": "80s jacket (or earlier)",
-    "Wig under the helmet": "Wig under helmet",
+    "Wig under the helmet": "Wig",
     "Costume on a non-holiday": "Costume on non-holiday",
     "Straight-lines a groomer in a tuck": "Straight-lines groomer in tuck",
     "Loses ski getting off the lift": "Loses ski getting off lift",
@@ -38,7 +38,9 @@
     "Asks where's bunny hill": "Asks for bunny hill or magic carpet",
     "Snowboarder sliding on butt": "Boarder sliding on butt",
     "Snowboarder with poles": "Boarder with poles",
-    "Boots unbuckled in lodge": "Boots buckled in lodge"
+    "Boots unbuckled in lodge": "Boots buckled in lodge",
+    "Wig under helmet": "Wig",
+    "Jorts": "Shorts on slope"
   };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
