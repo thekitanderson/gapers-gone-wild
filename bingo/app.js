@@ -270,6 +270,36 @@
   }
   window.addEventListener("online", function () { flush(); });
 
+  // An open page never reloads on its own, so it can keep showing old squares.
+  // When the page is looked at again, check for a new square list and reload if it changed.
+  // The card is saved, so marks survive. Waits while a popup, the win alert or a report is open.
+  // With no signal the check fails quietly and nothing changes.
+  var lastCheck = 0, updateReady = false;
+  function busy() { return picking || !$("popup").hidden || !$("sugpop").hidden || !$("alert").hidden; }
+  function applyUpdate() {
+    if (!updateReady) return;
+    if (busy()) { setTimeout(applyUpdate, 2000); return; }
+    location.reload();
+  }
+  function checkForUpdate() {
+    if (document.visibilityState !== "visible" || updateReady) return;
+    var now = Date.now();
+    if (now - lastCheck < 30000) return;
+    lastCheck = now;
+    fetch("/bingo/squares.js", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (src) {
+        var m = src && src.match(/\[[\s\S]*\]/);
+        if (!m) return;
+        var fresh = JSON.parse(m[0]);
+        if (JSON.stringify(fresh) !== JSON.stringify(window.SQUARES)) { updateReady = true; applyUpdate(); }
+      })
+      .catch(function () {});
+  }
+  document.addEventListener("visibilitychange", checkForUpdate);
+  window.addEventListener("focus", checkForUpdate);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) checkForUpdate(); });
+
   $("new").addEventListener("click", function () {
     var any = card.marked.some(function (m, i) { return m && i !== 12; });
     if (any && !confirm("Start a new card? This one is gone for good.")) return;

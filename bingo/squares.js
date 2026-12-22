@@ -27,6 +27,7 @@ window.SQUARES = [
   "Beer in jacket pocket",
   "Shotski",
   "Speaker playing on chairlift",
+  "Smoking on chair",
   "GoPro on stick",
   "Selfie on run",
   "Someone filming friend who falls",
