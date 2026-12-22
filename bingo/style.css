@@ -24,7 +24,6 @@ h2 { font-family: var(--display); font-weight: 900; font-size: 1.5rem; margin: 2
 h3 { font-family: var(--display); font-weight: 900; font-size: 1.2rem; margin: 16px 0 6px; }
 button { font: inherit; border-radius: 0; background: var(--ink); color: var(--gray); border: 0; padding: 12px 16px; cursor: pointer; font-weight: 700; }
 .small { display: block; margin: 24px auto 0; background: transparent; color: var(--ink); text-decoration: underline; padding: 12px 16px; min-height: 44px; }
-.how { margin: 16px 0 0; line-height: 1.4; text-align: center; font-weight: 700; }
 
 #winner { font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.2rem); text-align: center; margin: 4px 0 10px; min-height: 0; }
 #winner:empty { display: none; }
