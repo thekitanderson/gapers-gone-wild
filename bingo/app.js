@@ -27,7 +27,7 @@
     "Selfie on the run": "Selfie on run",
     "Someone filming a friend who falls": "Someone filming friend who falls",
     "Rental skis on a double black": "Rental skis on double black",
-    "Boots unbuckled in the lodge": "Boots unbuckled in lodge",
+    "Boots unbuckled in the lodge": "Boots buckled in lodge",
     "Ski boots in the bar": "Ski boots in bar",
     "Hawaiian shirt over a jacket": "Team jersey over jacket",
     "Hawaiian shirt over jacket": "Team jersey over jacket",
@@ -37,7 +37,8 @@
     "Pole stuck in a tree": "Pole stuck in tree",
     "Asks where's bunny hill": "Asks for bunny hill or magic carpet",
     "Snowboarder sliding on butt": "Boarder sliding on butt",
-    "Snowboarder with poles": "Boarder with poles"
+    "Snowboarder with poles": "Boarder with poles",
+    "Boots unbuckled in lodge": "Boots buckled in lodge"
   };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
