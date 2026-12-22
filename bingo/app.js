@@ -3,9 +3,9 @@
   // Solo Gaper Bingo: one card per phone, saved in localStorage. No server, no accounts.
   var CARD_KEY = "ggw-bingo-card";
   var RENAMED = {
-    "Asks where the bunny hill is": "Asks where's bunny hill",
+    "Asks where the bunny hill is": "Asks for bunny hill or magic carpet",
     "Loses a ski getting off the lift": "Loses ski getting off lift",
-    "Snowboarder sliding on their butt": "Snowboarder sliding on butt",
+    "Snowboarder sliding on their butt": "Boarder sliding on butt",
     "Jeans on the hill": "Jeans on hill",
     "Goggles on the back of the helmet": "Goggles on back of helmet",
     "Lift ticket on the jacket zipper": "Paper lift ticket hero wad",
@@ -34,7 +34,10 @@
     "Lift stopped for someone who fell": "Lift stops",
     "Dog in the lodge": "Dog in lodge",
     "Lost glove under the chairlift": "Lost glove under chairlift",
-    "Pole stuck in a tree": "Pole stuck in tree"
+    "Pole stuck in a tree": "Pole stuck in tree",
+    "Asks where's bunny hill": "Asks for bunny hill or magic carpet",
+    "Snowboarder sliding on butt": "Boarder sliding on butt",
+    "Snowboarder with poles": "Boarder with poles"
   };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
