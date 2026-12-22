@@ -2,7 +2,10 @@
   "use strict";
   // Solo Gaper Bingo: one card per phone, saved in localStorage. No server, no accounts.
   var CARD_KEY = "ggw-bingo-card";
-  var RENAMED = { "Asks where the bunny hill is": "Asks where's bunny hill" };
+  var RENAMED = {
+    "Asks where the bunny hill is": "Asks where's bunny hill",
+    "Loses a ski getting off the lift": "Loses ski getting off the lift"
+  };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
 
