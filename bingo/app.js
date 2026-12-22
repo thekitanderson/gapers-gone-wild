@@ -2,6 +2,8 @@
   "use strict";
   // Solo Gaper Bingo: one card per phone, saved in localStorage. No server, no accounts.
   var CARD_KEY = "ggw-bingo-card";
+  var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
+  var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
 
   var LINES = [];
   for (var i = 0; i < 5; i++) {
@@ -68,8 +70,17 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  function getList(key) { try { var v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function setList(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function pool() {
+    var banned = getList(BANNED_KEY);
+    var p = window.SQUARES.filter(function (q) { return banned.indexOf(q) < 0; });
+    // If too many are banned to fill a card, fall back to the full list.
+    return p.length >= 24 ? p : window.SQUARES.slice();
+  }
+
   function newCard() {
-    var cells = shuffle(window.SQUARES.slice()).slice(0, 24);
+    var cells = shuffle(pool()).slice(0, 24);
     cells.splice(12, 0, "FREE");
     var marked = cells.map(function (_, i) { return i === 12; });
     card = { cells: cells, marked: marked, won: false };
@@ -98,7 +109,7 @@
       b.className = "sq" + (i === 12 ? " free" : "") + (card.marked[i] ? " on" : "") + (winCells[i] ? " win" : "");
       b.textContent = text;
       b.setAttribute("aria-pressed", card.marked[i] ? "true" : "false");
-      if (i !== 12) { b.addEventListener("click", function () { toggle(i); }); addHaptic(b); }
+      if (i !== 12) { b.addEventListener("click", function () { if (picking) replace(i); else toggle(i); }); addHaptic(b); }
       el.appendChild(b);
     });
     fitText();
@@ -136,6 +147,76 @@
   }
   $("alert").addEventListener("click", function () { $("alert").hidden = true; });
 
+  // ---- Bad square: tap the button, then the square. ----
+  var picking = false;
+  function setPicking(on) {
+    picking = on;
+    document.body.classList.toggle("picking", on);
+    $("pick").hidden = !on;
+    $("bad").textContent = on ? "Pick a square" : "Bad square";
+  }
+  $("bad").addEventListener("click", function () { setPicking(!picking); });
+  $("cancel").addEventListener("click", function () { setPicking(false); });
+
+  function replace(i) {
+    var old = card.cells[i];
+    var banned = getList(BANNED_KEY);
+    if (banned.indexOf(old) < 0) { banned.push(old); setList(BANNED_KEY, banned); }
+    var fresh = pool().filter(function (q) { return card.cells.indexOf(q) < 0; });
+    if (fresh.length) {
+      card.cells[i] = fresh[Math.floor(Math.random() * fresh.length)];
+      card.marked[i] = false;
+      if (!lines().length) card.won = false;
+      save();
+    }
+    setPicking(false);
+    render();
+    send({ type: "flag", text: old });
+  }
+
+  // ---- Suggest a square ----
+  var lastSuggest = 0;
+  $("suggest").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = $("idea").value.replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!text) { $("note").textContent = "Type a square first."; return; }
+    if (Date.now() - lastSuggest < 10000) { $("note").textContent = "Wait a few seconds."; return; }
+    lastSuggest = Date.now();
+    $("idea").value = "";
+    $("idea").blur();
+    send({ type: "suggest", text: text }, function (sent) {
+      $("note").textContent = sent ? "Sent. Thanks." : "Saved. It sends when you have signal.";
+      setTimeout(function () { $("note").textContent = ""; }, 4000);
+    });
+  });
+
+  // ---- Outbox: everything goes through here so nothing is lost with no signal. ----
+  function newId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
+  function send(item, done) {
+    item.id = newId();
+    var box = getList(OUTBOX_KEY);
+    box.push(item);
+    setList(OUTBOX_KEY, box.slice(-50));
+    flush(done);
+  }
+  var flushing = false;
+  function flush(done) {
+    var box = getList(OUTBOX_KEY);
+    if (flushing || !box.length || navigator.onLine === false) { if (done) done(false); return; }
+    flushing = true;
+    var item = box[0];
+    fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) })
+      .then(function (r) {
+        // Sent, or refused for good (bad input, rate limit): drop it. Server error: keep it.
+        if (r.status < 500) setList(OUTBOX_KEY, getList(OUTBOX_KEY).filter(function (x) { return x.id !== item.id; }));
+        flushing = false;
+        if (done) { done(r.ok); done = null; }
+        if (r.status < 500) flush();
+      })
+      .catch(function () { flushing = false; if (done) done(false); });
+  }
+  window.addEventListener("online", function () { flush(); });
+
   $("new").addEventListener("click", function () {
     var any = card.marked.some(function (m, i) { return m && i !== 12; });
     if (any && !confirm("Start a new card? This one is gone for good.")) return;
@@ -149,6 +230,7 @@
   card = load();
   if (!card) newCard();
   render();
+  flush();
 
   // Works with no signal after the first visit.
   if ("serviceWorker" in navigator) {

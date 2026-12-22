@@ -19,6 +19,18 @@
   <section id="game">
     <p id="winner" aria-live="polite"></p>
     <main class="card" id="card" aria-label="Your bingo card"></main>
+    <div class="tools">
+      <button id="bad" class="tool" type="button">Bad square</button>
+      <p id="pick" class="pick" hidden>Tap the bad square. <button id="cancel" class="link" type="button">Cancel</button></p>
+      <form id="suggest" class="suggest" autocomplete="off">
+        <label for="idea">Suggest a square</label>
+        <div class="row">
+          <input id="idea" name="idea" maxlength="80" placeholder="Something you saw on the hill" enterkeyhint="send">
+          <button class="tool" type="submit">Send</button>
+        </div>
+        <p id="note" class="note" aria-live="polite"></p>
+      </form>
+    </div>
     <button id="new" class="small">New card</button>
   </section>
 

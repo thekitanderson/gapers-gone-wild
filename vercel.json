@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/feedback.js": { "includeFiles": "bingo/squares.js" }
+  },
   "redirects": [
     { "source": "/bingo", "destination": "/", "permanent": true },
     { "source": "/bingo/", "destination": "/", "permanent": true }

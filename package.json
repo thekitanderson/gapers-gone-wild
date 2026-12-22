@@ -1,0 +1,11 @@
+{
+  "name": "gapers-gone-wild",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}

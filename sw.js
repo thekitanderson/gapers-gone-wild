@@ -1,6 +1,6 @@
 // Gaper Bingo offline support. Same-origin files: network first, cached copy when
 // there's no signal. Google Fonts: cached copy first.
-const CACHE = "ggw-bingo-v2";
+const CACHE = "ggw-bingo-v3";
 const CORE = ["/", "/bingo/style.css", "/bingo/app.js", "/bingo/squares.js"];
 
 self.addEventListener("install", (e) => {
@@ -30,7 +30,7 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
 
   // Every page URL (/?g=..., /bingo) is the one game page.
   const key = req.mode === "navigate" ? "/" : req;
