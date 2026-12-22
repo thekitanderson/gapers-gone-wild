@@ -2,6 +2,7 @@
   "use strict";
   // Solo Gaper Bingo: one card per phone, saved in localStorage. No server, no accounts.
   var CARD_KEY = "ggw-bingo-card";
+  var RENAMED = { "Asks where the bunny hill is": "Asks where's bunny hill" };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
 
@@ -90,7 +91,11 @@
   function load() {
     try {
       var c = JSON.parse(localStorage.getItem(CARD_KEY));
-      if (c && c.cells && c.cells.length === 25 && c.marked && c.marked.length === 25) return c;
+      if (c && c.cells && c.cells.length === 25 && c.marked && c.marked.length === 25) {
+        // Saved cards pick up reworded squares.
+        c.cells = c.cells.map(function (t) { return RENAMED[t] || t; });
+        return c;
+      }
     } catch (e) {}
     return null;
   }
