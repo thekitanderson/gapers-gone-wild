@@ -20,18 +20,14 @@
     <p id="winner" aria-live="polite"></p>
     <main class="card" id="card" aria-label="Your bingo card"></main>
     <nav class="links">
-      <button id="bad" class="lnk" type="button">Bad square</button>
+      <button id="bad" class="lnk" type="button">Report stupid square</button>
       <button id="sug" class="lnk" type="button">Suggest a square</button>
       <button id="new" class="lnk" type="button">New card</button>
     </nav>
-    <form id="suggest" class="suggest" autocomplete="off" hidden>
-      <input id="idea" name="idea" maxlength="80" aria-label="Suggest a square" placeholder="Your square" enterkeyhint="send">
-      <button class="send" type="submit">Send</button>
-    </form>
     <p id="note" class="note" aria-live="polite"></p>
   </section>
 
-  <!-- Bad square popup -->
+  <!-- Report stupid square popup -->
   <div id="popup" class="popup" hidden role="dialog" aria-modal="true" aria-labelledby="popup-text">
     <div class="popup-box">
       <p id="popup-text">Tap the square you want gone.</p>
@@ -40,6 +36,18 @@
         <button id="popup-ok" type="button">OK</button>
       </div>
     </div>
+  </div>
+
+  <!-- Suggest a square popup: sits near the top so the phone keyboard can't cover it -->
+  <div id="sugpop" class="popup top" hidden role="dialog" aria-modal="true" aria-labelledby="sug-label">
+    <form id="suggest" class="popup-box" autocomplete="off">
+      <p><label id="sug-label" for="idea">Suggest a square</label></p>
+      <input id="idea" name="idea" maxlength="80" placeholder="Your square" enterkeyhint="send">
+      <div class="popup-btns">
+        <button id="sug-cancel" type="button">Cancel</button>
+        <button type="submit">Send</button>
+      </div>
+    </form>
   </div>
 
   <!-- Full-screen alert on your first bingo. Tap to close. -->
