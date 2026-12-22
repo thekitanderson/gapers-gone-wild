@@ -42,6 +42,7 @@ window.SQUARES = [
   "Lift line cutter",
   "Lost glove under chairlift",
   "Pole stuck in tree",
+  "Runaway gear",
   "Ski patrol toboggan",
   "Asks where's bunny hill"
 ];
