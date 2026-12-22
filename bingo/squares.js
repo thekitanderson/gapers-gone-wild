@@ -9,7 +9,7 @@ window.SQUARES = [
   "Goggles on back of helmet",
   "Goggle gap",
   "Skis carried with tips pointing back",
-  "Lift ticket on jacket zipper",
+  "Paper lift ticket hero wad",
   "Wig under helmet",
   "Costume on non-holiday",
   "Straight-lines groomer in tuck",
