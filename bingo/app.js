@@ -143,7 +143,7 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "sq" + (i === 12 ? " free" : "") + (card.marked[i] ? " on" : "") + (winCells[i] ? " win" : "");
-      b.textContent = text;
+      b.textContent = text.replace(/\//g, "/\u200b"); // let lines break after a slash
       b.setAttribute("aria-pressed", card.marked[i] ? "true" : "false");
       if (i !== 12) { b.addEventListener("click", function () { if (picking) replace(i); else toggle(i); }); addHaptic(b); }
       el.appendChild(b);
