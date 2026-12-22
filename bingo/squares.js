@@ -39,7 +39,7 @@ window.SQUARES = [
   "Shirtless skier",
   "Team jersey over jacket",
   "Hawaiian shirt or bikini top",
-  "80s jacket",
+  "80s jacket (or earlier)",
   "Dog in lodge",
   "Lift line cutter",
   "Lost glove under chairlift",
