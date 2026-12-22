@@ -19,20 +19,28 @@
   <section id="game">
     <p id="winner" aria-live="polite"></p>
     <main class="card" id="card" aria-label="Your bingo card"></main>
-    <div class="tools">
-      <button id="bad" class="tool" type="button">Replace a bad square</button>
-      <p id="pick" class="pick" hidden>Tap the square you want gone.</p>
-      <form id="suggest" class="suggest" autocomplete="off">
-        <label for="idea">Suggest a square</label>
-        <div class="row">
-          <input id="idea" name="idea" maxlength="80" placeholder="Something you saw on the hill" enterkeyhint="send">
-          <button class="tool" type="submit">Send</button>
-        </div>
-        <p id="note" class="note" aria-live="polite"></p>
-      </form>
-    </div>
-    <button id="new" class="small">New card</button>
+    <nav class="links">
+      <button id="bad" class="lnk" type="button">Bad square</button>
+      <button id="sug" class="lnk" type="button">Suggest a square</button>
+      <button id="new" class="lnk" type="button">New card</button>
+    </nav>
+    <form id="suggest" class="suggest" autocomplete="off" hidden>
+      <input id="idea" name="idea" maxlength="80" aria-label="Suggest a square" placeholder="Your square" enterkeyhint="send">
+      <button class="send" type="submit">Send</button>
+    </form>
+    <p id="note" class="note" aria-live="polite"></p>
   </section>
+
+  <!-- Bad square popup -->
+  <div id="popup" class="popup" hidden role="dialog" aria-modal="true" aria-labelledby="popup-text">
+    <div class="popup-box">
+      <p id="popup-text">Tap the square you want gone.</p>
+      <div class="popup-btns">
+        <button id="popup-cancel" type="button">Cancel</button>
+        <button id="popup-ok" type="button">OK</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Full-screen alert on your first bingo. Tap to close. -->
   <div id="alert" class="alert mine" hidden role="alertdialog" aria-live="assertive">

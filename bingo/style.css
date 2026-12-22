@@ -23,7 +23,6 @@ h1 { color: var(--white); font-family: var(--display); font-weight: 900; font-si
 h2 { font-family: var(--display); font-weight: 900; font-size: 1.5rem; margin: 24px 0 8px; }
 h3 { font-family: var(--display); font-weight: 900; font-size: 1.2rem; margin: 16px 0 6px; }
 button { font: inherit; border-radius: 0; background: var(--ink); color: var(--white); border: 0; padding: 12px 16px; cursor: pointer; font-weight: 700; }
-.small { display: block; margin: 24px auto 0; background: transparent; color: var(--white); text-decoration: underline; padding: 12px 16px; min-height: 44px; }
 
 #winner { font-family: var(--display); font-weight: 900; font-size: clamp(1.4rem, 7vw, 2.2rem); text-align: center; margin: 4px 0 10px; min-height: 0; }
 #winner:empty { display: none; }
@@ -43,19 +42,23 @@ button { font: inherit; border-radius: 0; background: var(--ink); color: var(--w
 .sq.win { background: var(--ink); color: var(--pink); }
 .sq.free { font-family: var(--display); font-weight: 900; font-size: clamp(1rem, 5vw, 1.6rem); }
 
-/* Controls under the board */
-.tools { margin-top: 16px; }
-.tool { background: var(--white); color: var(--ink); border: 3px solid var(--ink); font-size: 1.1rem; min-height: 48px; padding: 10px 16px; }
-#bad { width: 100%; }
-.pick { color: var(--white); font-weight: 700; text-align: center; margin: 10px 0 0; }
-.pick[hidden] { display: none; }
-body.picking .sq:not(.free) { outline: 2px dashed var(--pink); outline-offset: -3px; }
-body.picking .sq.on:not(.free) { outline-color: var(--ink); }
-.suggest { margin-top: 20px; }
-.suggest label { display: block; color: var(--white); font-family: var(--display); font-weight: 900; font-size: 1.3rem; margin-bottom: 6px; }
-.row { display: flex; gap: 6px; }
-.row input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 10px; border: 3px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); }
-.note { color: var(--white); font-weight: 700; margin: 8px 0 0; min-height: 1.4em; }
+/* Small links under the board; big tap areas. */
+.links { display: flex; justify-content: space-between; margin: 10px -6px 0; }
+.lnk { flex: 1; white-space: nowrap; background: transparent; color: var(--white); font-size: clamp(.8rem, 3.6vw, .95rem); font-weight: 700; text-decoration: underline; padding: 14px 4px; min-height: 48px; }
+.suggest { display: flex; gap: 6px; margin-top: 4px; }
+.suggest[hidden] { display: none; }
+.suggest input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; padding: 10px; border: 3px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); }
+.send { background: var(--ink); color: var(--white); min-height: 48px; }
+.note { color: var(--white); font-weight: 700; text-align: center; margin: 4px 0 0; min-height: 1.4em; }
+
+/* Bad square popup */
+.popup { position: fixed; inset: 0; z-index: 9; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.55); }
+.popup[hidden] { display: none; }
+.popup-box { background: var(--white); border: 3px solid var(--ink); padding: 20px; width: min(100%, 320px); text-align: center; }
+.popup-box p { font-weight: 700; font-size: 1.15rem; margin: 0 0 16px; }
+.popup-btns { display: flex; gap: 8px; }
+.popup-btns button { flex: 1; min-height: 48px; font-size: 1.05rem; }
+#popup-cancel { background: var(--white); color: var(--ink); border: 3px solid var(--ink); }
 
 /* Hidden iOS haptic switch, laid over each square. */
 .hap { position: absolute; inset: 0; opacity: 0; }
