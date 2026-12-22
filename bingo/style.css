@@ -47,10 +47,8 @@ button { font: inherit; border-radius: 0; background: var(--ink); color: var(--w
 .tools { margin-top: 16px; }
 .tool { background: var(--white); color: var(--ink); border: 3px solid var(--ink); font-size: 1.1rem; min-height: 48px; padding: 10px 16px; }
 #bad { width: 100%; }
-body.picking #bad { background: var(--pink); }
 .pick { color: var(--white); font-weight: 700; text-align: center; margin: 10px 0 0; }
 .pick[hidden] { display: none; }
-.link { background: transparent; color: var(--white); text-decoration: underline; padding: 8px; min-height: 44px; }
 body.picking .sq:not(.free) { outline: 2px dashed var(--pink); outline-offset: -3px; }
 body.picking .sq.on:not(.free) { outline-color: var(--ink); }
 .suggest { margin-top: 20px; }
