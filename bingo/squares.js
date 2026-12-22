@@ -20,7 +20,7 @@ window.SQUARES = [
   "Sits down in the middle of the run",
   "Group stopped below a blind roll",
   "Pizza down a black run",
-  "Snowboarder sliding on their butt",
+  "Snowboarder sliding on butt",
   "Hot tub in the parking lot",
   "Tailgate grill in the parking lot",
   "Beer in a jacket pocket",
