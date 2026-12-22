@@ -10,6 +10,7 @@
     "Goggles on the back of the helmet": "Goggles on back of helmet",
     "Lift ticket on the jacket zipper": "Paper lift ticket hero wad",
     "Lift ticket on jacket zipper": "Paper lift ticket hero wad",
+    "80s jacket": "80s jacket (or earlier)",
     "Wig under the helmet": "Wig under helmet",
     "Costume on a non-holiday": "Costume on non-holiday",
     "Straight-lines a groomer in a tuck": "Straight-lines groomer in tuck",
