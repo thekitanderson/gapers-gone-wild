@@ -4,8 +4,33 @@
   var CARD_KEY = "ggw-bingo-card";
   var RENAMED = {
     "Asks where the bunny hill is": "Asks where's bunny hill",
-    "Loses a ski getting off the lift": "Loses ski getting off the lift",
-    "Snowboarder sliding on their butt": "Snowboarder sliding on butt"
+    "Loses a ski getting off the lift": "Loses ski getting off lift",
+    "Snowboarder sliding on their butt": "Snowboarder sliding on butt",
+    "Jeans on the hill": "Jeans on hill",
+    "Goggles on the back of the helmet": "Goggles on back of helmet",
+    "Lift ticket on the jacket zipper": "Lift ticket on jacket zipper",
+    "Wig under the helmet": "Wig under helmet",
+    "Costume on a non-holiday": "Costume on non-holiday",
+    "Straight-lines a groomer in a tuck": "Straight-lines groomer in tuck",
+    "Loses ski getting off the lift": "Loses ski getting off lift",
+    "Falls getting off the lift": "Falls getting off lift",
+    "Sits down in the middle of the run": "Sits down in middle of run",
+    "Group stopped below a blind roll": "Group stopped below blind roll",
+    "Pizza down a black run": "Pizza down black run",
+    "Hot tub in the parking lot": "Hot tub in parking lot",
+    "Tailgate grill in the parking lot": "Tailgate grill in parking lot",
+    "Beer in a jacket pocket": "Beer in jacket pocket",
+    "Speaker playing on the chairlift": "Speaker playing on chairlift",
+    "GoPro on a stick": "GoPro on stick",
+    "Selfie on the run": "Selfie on run",
+    "Someone filming a friend who falls": "Someone filming friend who falls",
+    "Rental skis on a double black": "Rental skis on double black",
+    "Boots unbuckled in the lodge": "Boots unbuckled in lodge",
+    "Ski boots in the bar": "Ski boots in bar",
+    "Hawaiian shirt over a jacket": "Hawaiian shirt over jacket",
+    "Dog in the lodge": "Dog in lodge",
+    "Lost glove under the chairlift": "Lost glove under chairlift",
+    "Pole stuck in a tree": "Pole stuck in tree"
   };
   var BANNED_KEY = "ggw-bingo-banned";   // squares this phone flagged: never dealt again here
   var OUTBOX_KEY = "ggw-bingo-outbox";   // flags and suggestions waiting for signal
@@ -78,7 +103,7 @@
   function getList(key) { try { var v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function setList(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
   function pool() {
-    var banned = getList(BANNED_KEY);
+    var banned = getList(BANNED_KEY).map(function (t) { return RENAMED[t] || t; });
     var p = window.SQUARES.filter(function (q) { return banned.indexOf(q) < 0; });
     // If too many are banned to fill a card, fall back to the full list.
     return p.length >= 24 ? p : window.SQUARES.slice();
