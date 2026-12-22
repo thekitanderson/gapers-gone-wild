@@ -147,15 +147,19 @@
   }
   $("alert").addEventListener("click", function () { $("alert").hidden = true; });
 
-  // ---- Bad square: tap the button, then the square. ----
+  // ---- Bad square: tap the link, OK the popup, then tap the square. ----
   var picking = false;
   function setPicking(on) {
     picking = on;
-    document.body.classList.toggle("picking", on);
-    $("pick").hidden = !on;
-    $("bad").textContent = on ? "Cancel" : "Replace a bad square";
+    $("bad").textContent = on ? "Cancel" : "Bad square";
   }
-  $("bad").addEventListener("click", function () { setPicking(!picking); });
+  $("bad").addEventListener("click", function () {
+    if (picking) { setPicking(false); return; }
+    $("popup").hidden = false;
+    $("popup-ok").focus();
+  });
+  $("popup-ok").addEventListener("click", function () { $("popup").hidden = true; setPicking(true); });
+  $("popup-cancel").addEventListener("click", function () { $("popup").hidden = true; });
 
   function replace(i) {
     var old = card.cells[i];
@@ -175,18 +179,27 @@
 
   // ---- Suggest a square ----
   var lastSuggest = 0;
+  var noteTimer = null;
+  function note(text) {
+    $("note").textContent = text;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { $("note").textContent = ""; }, 2500);
+  }
+  $("sug").addEventListener("click", function () {
+    var show = $("suggest").hidden;
+    $("suggest").hidden = !show;
+    if (show) $("idea").focus();
+  });
   $("suggest").addEventListener("submit", function (e) {
     e.preventDefault();
     var text = $("idea").value.replace(/\s+/g, " ").trim().slice(0, 80);
-    if (!text) { $("note").textContent = "Type a square first."; return; }
-    if (Date.now() - lastSuggest < 10000) { $("note").textContent = "Wait a few seconds."; return; }
+    if (!text) { note("Type a square first."); return; }
+    if (Date.now() - lastSuggest < 10000) { note("Wait a few seconds."); return; }
     lastSuggest = Date.now();
     $("idea").value = "";
     $("idea").blur();
-    send({ type: "suggest", text: text }, function (sent) {
-      $("note").textContent = sent ? "Sent. Thanks." : "Saved. It sends when you have signal.";
-      setTimeout(function () { $("note").textContent = ""; }, 4000);
-    });
+    $("suggest").hidden = true;
+    send({ type: "suggest", text: text }, function (sent) { note(sent ? "Sent" : "Saved. Sends when you have signal."); });
   });
 
   // ---- Outbox: everything goes through here so nothing is lost with no signal. ----
