@@ -27,7 +27,8 @@
     "Rental skis on a double black": "Rental skis on double black",
     "Boots unbuckled in the lodge": "Boots unbuckled in lodge",
     "Ski boots in the bar": "Ski boots in bar",
-    "Hawaiian shirt over a jacket": "Hawaiian shirt over jacket",
+    "Hawaiian shirt over a jacket": "Team jersey over jacket",
+    "Hawaiian shirt over jacket": "Team jersey over jacket",
     "Dog in the lodge": "Dog in lodge",
     "Lost glove under the chairlift": "Lost glove under chairlift",
     "Pole stuck in a tree": "Pole stuck in tree"

@@ -35,7 +35,7 @@ window.SQUARES = [
   "Mustache",
   "Jorts",
   "Shirtless skier",
-  "Hawaiian shirt over jacket",
+  "Team jersey over jacket",
   "80s jacket",
   "Dog in lodge",
   "Lift line cutter",
