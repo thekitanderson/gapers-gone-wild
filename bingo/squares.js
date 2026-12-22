@@ -14,7 +14,7 @@ window.SQUARES = [
   "Costume on a non-holiday",
   "Straight-lines a groomer in a tuck",
   "Yard sale",
-  "Loses a ski getting off the lift",
+  "Loses ski getting off the lift",
   "Falls getting off the lift",
   "Lift stopped for someone who fell",
   "Sits down in the middle of the run",
