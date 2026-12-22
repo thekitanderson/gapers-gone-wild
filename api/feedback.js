@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const MAX_LEN = 80;
-const CAPS = { flag: 30, suggest: 10 };   // per IP per hour
+const CAPS = { flag: 500, suggest: 200 };   // per IP per hour (a whole shop can share one Wi-Fi)
 const ROOT = "bingo/feedback/";
 const MEMORY = Boolean(process.env.GGW_MEMORY_STORE);
 const mem = [];                            // local testing only
