@@ -39,6 +39,8 @@ window.SQUARES = [
   "Mullet (real one!)",
   "Jorts",
   "Shirtless skier",
+  "Skier over 80 years old",
+  "Skier under 4 years old",
   "Team jersey over jacket",
   "Hawaiian shirt or bikini top",
   "80s jacket (or earlier)",
