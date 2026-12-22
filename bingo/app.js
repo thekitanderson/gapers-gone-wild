@@ -29,6 +29,7 @@
     "Ski boots in the bar": "Ski boots in bar",
     "Hawaiian shirt over a jacket": "Team jersey over jacket",
     "Hawaiian shirt over jacket": "Team jersey over jacket",
+    "Lift stopped for someone who fell": "Lift stops",
     "Dog in the lodge": "Dog in lodge",
     "Lost glove under the chairlift": "Lost glove under chairlift",
     "Pole stuck in a tree": "Pole stuck in tree"

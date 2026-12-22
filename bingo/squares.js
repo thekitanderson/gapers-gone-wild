@@ -16,7 +16,7 @@ window.SQUARES = [
   "Yard sale",
   "Loses ski getting off lift",
   "Falls getting off lift",
-  "Lift stopped for someone who fell",
+  "Lift stops",
   "Sits down in middle of run",
   "Group stopped below blind roll",
   "Pizza down black run",
